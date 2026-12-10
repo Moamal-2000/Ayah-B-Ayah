@@ -261,8 +261,12 @@ document.addEventListener("keydown", (e) => {
       });
     }
   }
+
   // "=" is the unshifted "+" key; Chrome's own zoom uses Ctrl/Cmd, so plain
   // presses are free for us to take.
+  const hasZoomModifier = e.ctrlKey || e.metaKey;
+  if (!hasZoomModifier) return;
+
   const isZoomInKeys = e.key === "+" || e.key === "=";
   if (isZoomInKeys) {
     e.preventDefault();
